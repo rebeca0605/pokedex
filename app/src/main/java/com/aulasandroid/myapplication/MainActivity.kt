@@ -1,11 +1,13 @@
 package com.aulasandroid.myapplication
 
+import android.R
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -17,18 +19,24 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.AlertDialogDefaults.containerColor
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.annotation.R
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.font.FontWeight.Companion.Bold
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -79,33 +87,74 @@ fun TelaInicialScreen(modifier: Modifier = Modifier) {
             )
         }
 
-        Column(modifier = Modifier
-            .fillMaxSize()
-            .background(Color(238, 238, 238, 255)),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Column(modifier = Modifier
-                .fillMaxSize()
-                .padding(16.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
-            ){
-                OutlinedTextField(
-                    value = "",
-                    onValueChange = { TODO() },
-                    placeholder = {
-                        Text(
-                            text= "Nome ou ID",
-                            textAlign = TextAlign.Center,
-                            color = Color(194, 194, 194, 255),
-                            modifier = Modifier
-                        )},
-                    modifier = Modifier.width(400.dp).height((50.dp)),
-                    shape = RoundedCornerShape(8.dp),
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = Color(204, 204, 204, 255),
-                        unfocusedBorderColor = Color(204, 204, 204, 255)
-                    )
+
+        OutlinedTextField(
+            value = "",
+            onValueChange = {},
+            placeholder = {
+                Text(text = "Nome ou ID",
+                    color = Color(189, 189, 189, 255)
                 )
+            },
+            trailingIcon = {
+                Icon(imageVector = Icons.Default.Search,
+                    contentDescription = "",
+                    tint = Color.Gray)
+            },
+
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedBorderColor = (Color(192, 192, 192, 255)),
+                unfocusedBorderColor = (Color(192, 192, 192, 255))
+            ),
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth()
+                .padding(16.dp)
+
+        )
+
+        Card(
+            modifier = Modifier
+                .width(165.dp)
+                .height(180.dp)
+                .padding(16.dp)
+                .border(2.dp, Color(94, 190, 80, 255), RoundedCornerShape(12.dp)),
+            colors = CardDefaults.cardColors(
+                containerColor = Color.White
+            )
+        ) {
+            Column(
+                modifier = Modifier.fillMaxSize()
+            ) {
+
+                // Parte de cima
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxWidth()
+                        .padding(6.dp),
+                    horizontalAlignment = Alignment.End
+                ) {
+                    Text(
+                        text = "#001",
+                        color = Color(94, 190, 80, 255)
+                    )
+                }
+
+                // Parte de baixo
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(30.dp)
+                        .background(Color(94, 190, 80, 255)),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center
+                ) {
+                    Text(
+                        text = "Bulbasaur",
+                        color = Color.White,
+                        fontWeight = Bold
+                    )
+                }
             }
         }
     }
