@@ -9,6 +9,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -18,8 +19,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.AlertDialogDefaults.containerColor
 import androidx.compose.material3.Card
@@ -33,7 +37,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.ModifierInfo
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.font.FontWeight.Companion.Bold
@@ -41,6 +48,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.aulasandroid.myapplication.ui.theme.PokedexTheme
+import kotlin.math.sign
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -49,7 +57,8 @@ class MainActivity : ComponentActivity() {
         setContent {
             PokedexTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    TelaInicialScreen(
+                    // TelaInicialScreen
+                     TelaPokemonScreen(
                         modifier = Modifier.padding(innerPadding)
                     )
                 }
@@ -107,14 +116,15 @@ fun TelaInicialScreen(modifier: Modifier = Modifier) {
                 unfocusedBorderColor = (Color(192, 192, 192, 255))
             ),
             singleLine = true,
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier
+                .fillMaxWidth()
                 .padding(16.dp)
 
         )
 
         Card(
             modifier = Modifier
-                .width(165.dp)
+                .width(150.dp)
                 .height(180.dp)
                 .padding(16.dp)
                 .border(2.dp, Color(94, 190, 80, 255), RoundedCornerShape(12.dp)),
@@ -126,7 +136,6 @@ fun TelaInicialScreen(modifier: Modifier = Modifier) {
                 modifier = Modifier.fillMaxSize()
             ) {
 
-                // Parte de cima
                 Column(
                     modifier = Modifier
                         .weight(1f)
@@ -140,7 +149,6 @@ fun TelaInicialScreen(modifier: Modifier = Modifier) {
                     )
                 }
 
-                // Parte de baixo
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -153,6 +161,83 @@ fun TelaInicialScreen(modifier: Modifier = Modifier) {
                         text = "Bulbasaur",
                         color = Color.White,
                         fontWeight = Bold
+                    )
+                }
+            }
+        }
+    }
+}
+
+
+@Composable
+fun TelaPokemonScreen(modifier: Modifier = Modifier) {
+    Column(modifier = modifier
+        .fillMaxSize()
+        .background(Color(94, 190, 80, 255))
+    ) {
+        Box(modifier = Modifier
+            .fillMaxWidth()
+            .height(300.dp)
+        ) {
+            Row(modifier = Modifier
+                .fillMaxWidth(),
+                horizontalArrangement = Arrangement.End
+            ) {
+               Image(
+                   painter = painterResource(com.aulasandroid.myapplication.R.drawable.pokebola_background),
+                   contentDescription = "Icon pokebola",
+                   modifier = Modifier
+                       .size(340.dp),
+                   contentScale = ContentScale.Crop,
+                   alpha = 0.1f
+               )
+            }
+            Row(modifier = Modifier
+                .fillMaxWidth()
+                .padding(14.dp),
+                horizontalArrangement = Arrangement.Absolute.SpaceBetween
+            ) {
+                Icon(
+                    imageVector = Icons.Default.ArrowBack,
+                    contentDescription = "",
+                    tint = Color.White
+                )
+
+                Spacer(modifier = Modifier.width(12.dp))
+
+                Row(modifier = Modifier
+                    .fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Text(
+                        text = "Bulbasaur",
+                        color = Color.White,
+                        fontWeight = Bold,
+                        fontSize = 24.sp
+                    )
+                    Text(
+                        text = "#001",
+                        color = Color.White,
+                        fontWeight = Bold,
+                        fontSize = 20.sp,
+                        modifier = Modifier
+                            .padding(top = 4.dp)
+                    )
+                }
+            }
+            Box(modifier = Modifier
+                .fillMaxWidth()
+            ) {
+                Row(modifier = Modifier
+                    .fillMaxWidth(),
+                    horizontalArrangement = Arrangement.Center,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Image(
+                        painter = painterResource(com.aulasandroid.myapplication.R.drawable.bulbasaur),
+                        contentDescription = "Bulbasaur",
+                        modifier = Modifier
+                            .size(260.dp)
                     )
                 }
             }
